@@ -10,14 +10,20 @@ export function WorksSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(1);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
 
-    const ctx = gsap.context(() => {
-      const getScrollDist = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 769px)', () => {
+      setIsMobile(false);
+      const getScrollDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
       gsap.to(track, {
         x: () => -getScrollDist(),
@@ -38,9 +44,35 @@ export function WorksSection() {
           },
         },
       });
-    }, section);
+    });
 
-    return () => ctx.revert();
+    mm.add('(max-width: 768px)', () => {
+      setIsMobile(true);
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('.work-card'));
+      if (!cards.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+              const idx = Number((entry.target as HTMLElement).dataset.index);
+              if (!Number.isNaN(idx)) {
+                setActiveIndex(idx);
+              }
+            }
+          }
+        },
+        {
+          root: track,
+          threshold: [0.55],
+        }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+      return () => observer.disconnect();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -69,7 +101,7 @@ export function WorksSection() {
             letterSpacing: '0.08em',
           }}
         >
-          SCROLL TO EXPLORE —{' '}
+          {isMobile ? 'SWIPE TO EXPLORE' : 'SCROLL TO EXPLORE'} —{' '}
           <strong style={{ color: 'var(--accent-red)' }}>
             {String(activeIndex).padStart(2, '0')}
           </strong>{' '}
@@ -78,10 +110,11 @@ export function WorksSection() {
       </div>
 
       <div ref={trackRef} className="works-track">
-        {PROJECTS.map((project) => (
+        {PROJECTS.map((project, index) => (
           <article
             key={project.id}
             className="work-card"
+            data-index={index + 1}
             data-cursor="EXPLORE"
             onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();

@@ -882,13 +882,27 @@ html.theme-ink .work-card {
     font-size: 0.82rem;
   }
 
-  .work-card {
-    width: clamp(275px, 84vw, 440px);
-    min-height: 410px;
+  .works-track {
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 1rem 1rem 1.5rem;
+    gap: 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .works-track {
-    gap: 1.2rem;
+  .works-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .work-card {
+    flex: 0 0 85vw;
+    width: auto;
+    max-width: 360px;
+    min-height: auto;
+    scroll-snap-align: center;
   }
 
   .sticker-board {
