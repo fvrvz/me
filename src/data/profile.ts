@@ -41,6 +41,11 @@ export interface StickerItem {
   y: number;
 }
 
+const expYears = Math.max(
+  5,
+  Math.floor((Date.now() - Date.UTC(2021, 8, 1)) / (1000 * 60 * 60 * 24 * 365.25)),
+);
+
 export const PROFILE = {
   name: 'Faraaz Khan',
   handle: '@fvrvz',
@@ -51,7 +56,7 @@ export const PROFILE = {
   github: 'https://github.com/fvrvz',
   linkedin: 'https://linkedin.com/in/faraazkhhan',
   twitter: 'https://twitter.com/FaraazKhhan',
-  yearsExp: '05+',
+  yearsExp: `${String(expYears).padStart(2, '0')}+`,
   systemsBuilt: '08+',
   mfeReduction: '80–90%',
   portraits: [
