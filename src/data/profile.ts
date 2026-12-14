@@ -45,9 +45,9 @@ export const PROFILE = {
   name: 'Faraaz Khan',
   handle: '@fvrvz',
   monogram: 'FK',
-  role: 'Senior Full-Stack & UI/UX Systems Architect',
+  role: 'Founder at FaySo Labs · Full-Stack & UI/UX Systems Architect',
   tagline: 'I engineer tactile interfaces & resilient distributed systems.',
-  email: 'codefaraaz@gmail.com',
+  email: 'contact@byfaraaz.com',
   github: 'https://github.com/fvrvz',
   linkedin: 'https://linkedin.com/in/faraazkhhan',
   twitter: 'https://twitter.com/FaraazKhhan',
@@ -60,7 +60,7 @@ export const PROFILE = {
     { src: '/images/me_thinking.jpg', caption: 'FRAME_03 // IDEATION' },
   ],
   manifesto:
-    'With nearly 5 years across enterprise cloud platforms and boutique frontend craft, I bridge low-latency backend architecture in Go and Scala with fluid, 120fps micro-interactions in Svelte, React, and WebGL.',
+    'Founder of FaySo Labs with 5+ years across enterprise cloud platforms and boutique frontend craft — bridging low-latency backend architecture in Go and Scala with fluid, 120fps micro-interactions in Svelte, React, and WebGL.',
 };
 
 export const STICKERS: StickerItem[] = [
