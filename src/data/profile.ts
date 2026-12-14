@@ -41,17 +41,22 @@ export interface StickerItem {
   y: number;
 }
 
+const expYears = Math.max(
+  5,
+  Math.floor((Date.now() - Date.UTC(2021, 8, 1)) / (1000 * 60 * 60 * 24 * 365.25)),
+);
+
 export const PROFILE = {
   name: 'Faraaz Khan',
   handle: '@fvrvz',
   monogram: 'FK',
-  role: 'Senior Full-Stack & UI/UX Systems Architect',
+  role: 'Founder at FaySo Labs · Full-Stack & UI/UX Systems Architect',
   tagline: 'I engineer tactile interfaces & resilient distributed systems.',
-  email: 'codefaraaz@gmail.com',
+  email: 'contact@byfaraaz.com',
   github: 'https://github.com/fvrvz',
   linkedin: 'https://linkedin.com/in/faraazkhhan',
   twitter: 'https://twitter.com/FaraazKhhan',
-  yearsExp: '05+',
+  yearsExp: `${String(expYears).padStart(2, '0')}+`,
   systemsBuilt: '08+',
   mfeReduction: '80–90%',
   portraits: [
@@ -60,7 +65,7 @@ export const PROFILE = {
     { src: '/images/me_thinking.jpg', caption: 'FRAME_03 // IDEATION' },
   ],
   manifesto:
-    'With nearly 5 years across enterprise cloud platforms and boutique frontend craft, I bridge low-latency backend architecture in Go and Scala with fluid, 120fps micro-interactions in Svelte, React, and WebGL.',
+    'Founder of FaySo Labs with 5+ years across enterprise cloud platforms and boutique frontend craft — bridging low-latency backend architecture in Go and Scala with fluid, 120fps micro-interactions in Svelte, React, and WebGL.',
 };
 
 export const STICKERS: StickerItem[] = [
@@ -91,7 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Go 1.24', 'SvelteKit 2', 'PostgreSQL 17', 'OIDC / OAuth2', 'Docker'],
     accent: '#CCFF00',
     githubUrl: 'https://github.com/fvrvz/authforest',
-    liveUrl: 'https://fvrvz.github.io/authforest/',
+    liveUrl: 'https://authforest.byfaraaz.com/',
   },
   {
     id: 'billease',
@@ -109,6 +114,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Scala 3.5', 'SolidJS', 'Tapir + Http4s', 'Cats Effect', 'Tailwind'],
     accent: '#FF3B1D',
     githubUrl: 'https://github.com/fvrvz/billease',
+    liveUrl: 'https://billease.byfaraaz.com/',
   },
   {
     id: 'managease',
@@ -126,6 +132,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['SolidJS', 'Ruby on Rails 8', 'PostgreSQL 16', 'TypeScript', 'Docker'],
     accent: '#CCFF00',
     githubUrl: 'https://github.com/fvrvz/managease',
+    liveUrl: 'https://managease.byfaraaz.com/',
   },
   {
     id: 'notease',
@@ -143,6 +150,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Flutter', 'Dart', 'Multi-Cloud Sync', 'Glassmorphism'],
     accent: '#FF3B1D',
     githubUrl: 'https://github.com/fvrvz/notease',
+    liveUrl: 'https://notease.byfaraaz.com/',
   },
   {
     id: 'nostyle',
@@ -160,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['CSS3', 'Vue 3', 'Design Tokens', 'Open Source'],
     accent: '#CCFF00',
     githubUrl: 'https://github.com/fvrvz/nostyle-css',
-    liveUrl: 'https://fvrvz.github.io/nostyle-css/',
+    liveUrl: 'https://nostylecss.byfaraaz.com/',
   },
   {
     id: 'edai',
