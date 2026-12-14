@@ -91,6 +91,8 @@ export function AboutSection() {
             <img
               src={portrait.src}
               alt="Faraaz Khan"
+              width={1080}
+              height={1215}
               className="portrait-img"
             />
             <div className="portrait-glass-badge">

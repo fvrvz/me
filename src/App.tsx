@@ -400,7 +400,7 @@ export function App() {
                 color: 'var(--ink-muted)',
               }}
             >
-              <span>© 2026 {PROFILE.name.toUpperCase()} // ALL SYSTEMS OPERATIONAL</span>
+              <span>© {new Date().getFullYear()} {PROFILE.name.toUpperCase()} // ALL SYSTEMS OPERATIONAL</span>
               <button
                 type="button"
                 className="theme-btn"

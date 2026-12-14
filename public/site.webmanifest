@@ -1,0 +1,16 @@
+{
+  "name": "Faraaz Khan — Creative Developer & UI/UX Systems Architect",
+  "short_name": "Faraaz Khan",
+  "description": "Interactive portfolio and about-me experience of Faraaz Khan (@fvrvz)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D10",
+  "theme_color": "#0D0D10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
